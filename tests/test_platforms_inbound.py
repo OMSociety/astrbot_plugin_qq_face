@@ -1,7 +1,7 @@
 import asyncio
 from types import SimpleNamespace
 
-from astrbot.api.message_components import At, Face, Plain
+from astrbot.api.message_components import At, Face, File, Image, Plain, Record, Reply
 from astrbot_plugin_qq_face.inbound import annotate_incoming_faces
 from astrbot_plugin_qq_face.models import FaceCatalog, FaceInfo
 from astrbot_plugin_qq_face.platforms import PlatformResolver
@@ -140,8 +140,39 @@ def test_inbound_annotation_preserves_text_face_order() -> None:
     catalog = FaceCatalog([FaceInfo(317, "/菜汪", animation_type=1)])
 
     assert annotate_incoming_faces(event, catalog)
-    assert event.message_str == "你好@小明 [QQ表情:/菜汪]再见[QQ表情:ID 99999]"
+    assert event.message_str == "你好 @小明(42) [QQ表情:/菜汪]再见[QQ表情:ID 99999]"
     assert len(event.message_obj.message) == 5
+
+
+def test_inbound_annotation_keeps_media_placeholders() -> None:
+    event = FakeEvent("aiocqhttp", "qq")
+    chain = [
+        Reply(id="88"),
+        Image(file="photo.png"),
+        Plain("看这个"),
+        At(qq="42", name="小明"),
+        Face(id=317),
+        Record(file="voice.amr"),
+        File(name="report.pdf"),
+    ]
+    event.message_obj.message = chain
+    catalog = FaceCatalog([FaceInfo(317, "/菜汪", animation_type=1)])
+
+    assert annotate_incoming_faces(event, catalog)
+    assert (
+        event.message_str == "[引用][图片]看这个 @小明(42) [QQ表情:/菜汪][语音][文件]"
+    )
+    assert event.message_obj.message is chain
+    assert len(chain) == 7
+
+
+def test_inbound_annotation_leaves_face_free_messages_untouched() -> None:
+    event = FakeEvent("aiocqhttp", "qq")
+    event.message_obj.message = [Plain("你好"), Image(file="photo.png")]
+    event.message_str = "你好"
+
+    assert not annotate_incoming_faces(event, FaceCatalog([]))
+    assert event.message_str == "你好"
 
 
 def test_forced_mode_still_requires_a_probe_bot() -> None:

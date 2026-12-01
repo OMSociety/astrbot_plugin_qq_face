@@ -7,23 +7,14 @@
 **Read and send native OneBot QQ faces naturally** — dynamic catalogs · instance isolation · animated-sticker splitting
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_qq_face?label=version&color=4c8bf5)](https://github.com/OMSociety/astrbot_plugin_qq_face/releases)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4.24.1-6c5ce7)](https://github.com/AstrBotDevs/AstrBot)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-6c5ce7)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_qq_face)](https://github.com/OMSociety/astrbot_plugin_qq_face/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_qq_face)](https://github.com/OMSociety/astrbot_plugin_qq_face/issues)
 
 </div>
 
-## Features
-
-| Feature | Description |
-| --- | --- |
-| **Native sending** | The model naturally writes `<face:name>` in a reply, and the plugin converts it to a OneBot `Face` before sending |
-| **Inbound understanding** | Annotates received `Face` components as `[QQ表情:name]` in their original order so the model can understand where each face belongs |
-| **Dynamic catalogs** | Endpoints supporting `fetch_sys_faces` update their catalogs independently per platform instance. The bundled catalog contains 294 unique numeric faces, and the last good cache remains available after a refresh failure |
-| **Animated-sticker splitting** | Text following an animated sticker is sent in a separate message so the endpoint delivers the text in order. Classic yellow faces remain inline |
-| **Instance isolation** | Catalogs, endpoint capabilities, and caches are isolated by AstrBot platform instance. The QQ face flow handles OneBot QQ platform instances |
-| **Content protection** | Fenced blocks and inline code stay verbatim, unknown markers appear literally, and every recognized marker is converted in order |
+The plugin brings native QQ faces into AstrBot conversations: the model writes `<face:name>` directly in a reply and the plugin converts it into a OneBot `Face` before sending, while received faces are annotated in their original order as `[QQ表情:name]` and understood in context by the model of the current conversation.
 
 ## Supported platforms
 
@@ -36,7 +27,7 @@
 
 ## Installation
 
-AstrBot 4.24.1 or later is required. Runtime uses AstrBot and the Python standard library.
+AstrBot 4.30.0 or later is required. Runtime uses AstrBot and the Python standard library.
 
 Search for **QQ Yellow Faces** in the AstrBot WebUI plugin market, then install and enable it.
 
@@ -98,18 +89,6 @@ Both JSON settings are entered as text in the WebUI, for example:
 Dynamic-catalog caches are stored in AstrBot's `data/plugin_data/qq_face/catalogs/`. Their content is limited to public face metadata, and filenames are SHA-256 digests of platform instance IDs.
 
 Face understanding uses the model already configured for the conversation. Dynamic-catalog refreshes only call `fetch_sys_faces` on the current OneBot endpoint.
-
-## Development checks
-
-Run these commands in a Python environment where AstrBot can be imported:
-
-```powershell
-ruff format --check .
-ruff check .
-python -m pytest
-```
-
-Tests cover catalog parsing and caching, instance isolation, platform avoidance, inbound ordering, code protection, animated-sticker splitting, and send idempotency.
 
 ## License
 
