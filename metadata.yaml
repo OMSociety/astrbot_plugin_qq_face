@@ -5,7 +5,7 @@ short_desc: 自然理解并发送 QQ 原生表情
 version: 1.0.2
 author: OMSociety
 repo: https://github.com/OMSociety/astrbot_plugin_qq_face
-category: 娱乐
+category: AI 对话
 astrbot_version: ">=4.30.0"
 support_platforms:
   - aiocqhttp
