@@ -92,8 +92,6 @@
 
 表情理解使用当前会话已经配置的模型；动态目录只向当前 OneBot 协议端请求 `fetch_sys_faces`。
 
-## 许可证
+## 许可证与致谢
 
-[MIT-NA（MIT No Anthropic）许可证](LICENSE)
-
-本项目是由 OMSociety 维护的第三方 AstrBot 插件。AstrBot、QQ 及相关角色和表情的权利归各自权利人所有。
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，采用 [MIT-NA](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。

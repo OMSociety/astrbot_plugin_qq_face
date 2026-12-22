@@ -90,8 +90,6 @@ Dynamic-catalog caches are stored in AstrBot's `data/plugin_data/qq_face/catalog
 
 Face understanding uses the model already configured for the conversation. Dynamic-catalog refreshes only call `fetch_sys_faces` on the current OneBot endpoint.
 
-## License
+## License and acknowledgments
 
-[MIT-NA (MIT No Anthropic) License](LICENSE)
-
-This third-party AstrBot plugin is maintained by OMSociety. AstrBot, QQ, and the related characters and faces belong to their respective rights holders.
+[OMSociety](https://github.com/OMSociety) maintains this project under the [MIT-NA](LICENSE) license. Third-party materials remain under their respective licenses. See [Sources and acknowledgments](NOTICE.md).
