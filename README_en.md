@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_qq_face?label=version&color=4c8bf5)](https://github.com/OMSociety/astrbot_plugin_qq_face/releases)
 [![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-6c5ce7)](https://github.com/AstrBotDevs/AstrBot)
-[![License](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT--NA-2da44e)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_qq_face)](https://github.com/OMSociety/astrbot_plugin_qq_face/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_qq_face)](https://github.com/OMSociety/astrbot_plugin_qq_face/issues)
 
@@ -92,6 +92,6 @@ Face understanding uses the model already configured for the conversation. Dynam
 
 ## License
 
-[MIT](LICENSE)
+[MIT-NA (MIT No Anthropic) License](LICENSE)
 
 This third-party AstrBot plugin is maintained by OMSociety. AstrBot, QQ, and the related characters and faces belong to their respective rights holders.
